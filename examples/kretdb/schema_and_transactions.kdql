@@ -1,0 +1,61 @@
+-- Verified in Windows Lab (FC05-02: KretDB/native/kdb-engine/tests/e2e.rs)
+-- License: MIT (see LICENSE-CODE)
+
+CREATE TABLE users (
+    user_id UUID PRIMARY KEY,
+    username VARCHAR(64) NOT NULL UNIQUE,
+    email TEXT,
+    active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMP NOT NULL
+)
+USING MODEL RELATIONAL;
+
+CREATE TABLE orders (
+    order_id UUID PRIMARY KEY,
+    user_id UUID NOT NULL,
+    total DECIMAL(12, 2) NOT NULL,
+    status TEXT NOT NULL DEFAULT 'new',
+    FOREIGN KEY (user_id)
+        REFERENCES users(user_id),
+    CHECK (total >= 0)
+)
+USING MODEL RELATIONAL;
+
+CREATE INDEX idx_orders_user
+ON orders (user_id);
+
+CREATE TABLE messages_by_room (
+    room_id UUID,
+    day_bucket DATE,
+    created_at TIMESTAMP,
+    message_id UUID,
+    sender_id UUID,
+    content TEXT,
+    PRIMARY KEY (
+        (room_id, day_bucket),
+        created_at,
+        message_id
+    )
+)
+USING MODEL PARTITIONED
+WITH CLUSTERING ORDER BY (
+    created_at DESC,
+    message_id DESC
+);
+
+-- Atomic balance transfer using named typed parameters passed out-of-band
+CREATE TABLE accounts (
+    account_id INT PRIMARY KEY,
+    balance DECIMAL(12, 2) NOT NULL,
+    CHECK (balance >= 0)
+)
+USING MODEL RELATIONAL;
+
+BEGIN TRANSACTION;
+UPDATE accounts
+SET balance = balance - :amount
+WHERE account_id = :sender;
+UPDATE accounts
+SET balance = balance + :amount
+WHERE account_id = :receiver;
+COMMIT;

@@ -1,0 +1,7 @@
+policy FanMetadata {
+    version: "1.0.0";
+    subject: plugin("kret.controlfan");
+    default: deny;
+    allow "hardware.sensor.read";
+    audit: all;
+}

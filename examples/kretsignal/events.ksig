@@ -1,0 +1,15 @@
+kretsignal "1.0"
+signals Events {
+  // Zażółć 😀
+  topic Inbox {
+    signal Ordered;
+    resource "events.orders";
+    delivery atLeastOnce;
+    capacity 8;
+    ttl 2000 ms;
+  }
+  signal Ordered {
+    contract "orders.received@1.1.0";
+    severity INFO;
+  }
+}

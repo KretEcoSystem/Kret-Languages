@@ -1,0 +1,17 @@
+// DEMO-09 Async: tasks run on the VM scheduler and interleave
+async fn sum(from: Int64, to: Int64) -> Int64 {
+    let mut s = 0
+    for (i in from..to) { s += i }
+    return s
+}
+
+fn main() -> Int64 {
+    let parts: List<Task<Int64>> = []
+    for (k in 0..4) {
+        parts.push(sum(k * 250000, (k + 1) * 250000))
+    }
+    let mut total = 0
+    for (t in parts) { total += await t }
+    print("sum 0..1000000 = " + toString(total))
+    return total
+}

@@ -1,0 +1,31 @@
+{
+  "format": "kretmod/1",
+  "modules": [
+    {
+      "id": "lib.common",
+      "version": "1.2.3",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "abi": "dotnet-10",
+      "public": [
+        {
+          "name": "handle",
+          "contract": "fixture.value@1.0.0"
+        }
+      ],
+      "requires": []
+    },
+    {
+      "id": "demo.app",
+      "version": "1.0.0",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "abi": "dotnet-10",
+      "public": [],
+      "requires": [
+        {
+          "id": "lib.common",
+          "version": "1.2.3"
+        }
+      ]
+    }
+  ]
+}

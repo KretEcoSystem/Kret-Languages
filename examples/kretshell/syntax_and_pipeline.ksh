@@ -1,0 +1,1 @@
+fn add(a: Int64, b: Int64) -> Int64 { return a + b; }; let out = add(1, 2); @source |> passthrough |> sink: (1 == 2) != false # KSH-1.0-SYN-LAB-PROFILE-01 single-line unit

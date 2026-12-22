@@ -1,0 +1,16 @@
+[application]
+name = "KretApplication"
+enabled = true
+max_connections = 128
+
+[application.server]
+host = "localhost"
+port = 8080
+timeout = 30.0
+
+[features]
+modes = ["standard", "safe"]
+options = {
+  caching: true,
+  compression: false,
+}

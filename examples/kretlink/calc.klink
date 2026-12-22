@@ -1,0 +1,46 @@
+klink "1.0"
+
+// Kontrakt usługi C# wywoływanej z KretS. Z tego pliku powstaje interfejs C# (kret bridge generate),
+// a kompilator KretS sprawdza względem niego typy każdego wywołania.
+service demo.calc {
+    version "1.0.0"
+
+    method add {
+        description "Suma dwóch liczb całkowitych."
+        param a Int64
+        param b Int64
+        returns Int64
+    }
+    method mean {
+        description "Średnia; null dla pustej listy."
+        param values "List<Float64>"
+        returns "Float64?"
+    }
+    method describe {
+        description "Opis złożony z nazwy i posortowanych etykiet."
+        param name String
+        param tags "Map<String, String>"
+        returns String
+    }
+    method slow {
+        description "Czeka podaną liczbę milisekund."
+        param ms Int64
+        returns Bool
+        timeout 1s
+    }
+    method crash {
+        description "Kończy proces usługi w trakcie wywołania (test awarii)."
+        returns Int64
+    }
+    method publish {
+        description "Operacja wymagająca dodatkowego uprawnienia."
+        param text String
+        returns Unit
+        permission kretlink.publish
+    }
+    stream primes {
+        description "Kolejne liczby pierwsze mniejsze od limitu."
+        param limit Int64
+        returns Int64
+    }
+}

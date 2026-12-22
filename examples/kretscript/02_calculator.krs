@@ -1,0 +1,51 @@
+// DEMO-02 Calculator: evaluates a token list with operator precedence (two stacks)
+fn prec(op: String) -> Int64 {
+    if (op == "+" || op == "-") { return 1 }
+    return 2
+}
+
+fn apply(a: Int64, b: Int64, op: String) -> Result<Int64, String> {
+    if (op == "+") { return Ok(a + b) }
+    if (op == "-") { return Ok(a - b) }
+    if (op == "*") { return Ok(a * b) }
+    if (b == 0) { return Err("division by zero") }
+    return Ok(a / b)
+}
+
+fn reduce(nums: List<Int64>, ops: List<String>) -> Result<Unit, String> {
+    let b = nums.pop()
+    let a = nums.pop()
+    let r = apply(a, b, ops.pop())
+    if (r.isErr()) { return Err(r.unwrapErr()) }
+    nums.push(r.unwrap())
+    return Ok(())
+}
+
+fn eval(expr: String) -> Result<Int64, String> {
+    let nums: List<Int64> = []
+    let ops: List<String> = []
+    for (tok in expr.split(" ")) {
+        let n = parseInt(tok)
+        if (n.isOk()) {
+            nums.push(n.unwrap())
+        } else {
+            while (!ops.isEmpty() && prec(ops[ops.len() - 1]) >= prec(tok)) {
+                let r = reduce(nums, ops)
+                if (r.isErr()) { return Err(r.unwrapErr()) }
+            }
+            ops.push(tok)
+        }
+    }
+    while (!ops.isEmpty()) {
+        let r = reduce(nums, ops)
+        if (r.isErr()) { return Err(r.unwrapErr()) }
+    }
+    return Ok(nums[0])
+}
+
+fn main() -> Int64 {
+    for (e in ["2 + 3", "2 + 3 * 4 - 6 / 2", "7 / 0"]) {
+        print(e + " = " + toString(eval(e)))
+    }
+    return eval("2 + 3").unwrap()
+}

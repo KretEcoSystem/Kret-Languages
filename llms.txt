@@ -1,0 +1,64 @@
+# Kret Languages (KLANG)
+
+> Official documentation for the 23-language KLANG ecosystem (KretOS / KretCore), grounded in the KretOS catalog and RuntimeLab FC05-02. Documentation is licensed under CC BY 4.0; sample code in `examples/` is licensed under MIT. Only the 12 languages with verified FC05-02 sources have language references and examples; the remaining 11 languages are partial-runtime-only, prototypes, or planned designs without verified text syntax.
+
+## Core Guides
+
+- [README.md](README.md): Full 23-language KLANG catalog, maturity tiers (Windows Lab / Partial Lab / Prototype / Planned), repository layout, AI guidelines, and dual licensing.
+- [AGENTS.md](AGENTS.md): Mandatory anti-hallucination rules and truth matrix for AI coding assistants generating or reviewing Kret code.
+- [examples/README.md](examples/README.md): Index and provenance of MIT-licensed FC05-02 examples.
+
+## Languages — Windows Lab (Verified Lab Scope in FC05-02)
+
+- [KretDB (.kdb)](languages/kretdb/README.md): Native Rust + .NET local transactional database engine (`kdb-data/1`, `kdb-wal/1`, WAL crash recovery, KCS typed exchange).
+- [KDQL (.kdql)](languages/kdql/README.md): Strictly typed 10-type query and schema language (`RELATIONAL` and `PARTITIONED` models, named typed parameters, exact `DECIMAL` average).
+- [KretScript (.krs)](languages/kretscript/README.md): Developer Preview scripting language with bytecode compiler, VM, step debugger, `Result<T, E>`, generics, records, async tasks, and KCS checks.
+- [KretConfig (.kcfg)](languages/kretconfig/README.md): Strict configuration format with lossless CST, layered overrides, diff/patch, and no implicit interpolation.
+- [KretShell (.ksh)](languages/kretshell/README.md): Strict UTF-8 shell syntax (`let`/`var`/`fn`/`if`), pure evaluation, and typed host command pipelines (`|>`).
+- [KretM (.kmap)](languages/kretm/README.md): `kmap "1.0"` project structure, layers, visibility, ports, dependency graph, and KretL identity binding.
+- [KretFollow (.krfo / Lab .kfr)](languages/kretfollow/README.md): `kretfollow "1.0"` declarative source monitoring, sample windows, cooldowns, severities, and KCS-gated observation.
+- [KretSignal (.ksig)](languages/kretsignal/README.md): `kretsignal "1.0"` typed event signals, durable topics, delivery modes (`atMostOnce`, `atLeastOnce`), capacity, and TTL.
+
+## Languages — Partial Lab (Verified Sources in FC05-02)
+
+- [KretL (.kretl)](languages/kretl/README.md): `manifestVersion "2.0"` component/plugin manifest syntax, canonical semantic SHA-256, and KPV package integration.
+- [KretPolicy (.krules)](languages/kretpolicy/README.md): Zero-Trust policy rules (`default: deny`, `allow`, `audit`) evaluated with KCS and in-flight revocation.
+- [KretMod (.kmod)](languages/kretmod/README.md): `kretmod/1` strict JSON module manifests, exact-version dependency resolution, topological ordering, and cycle detection.
+
+## Languages — Design / Specification (Contract Source in FC05-02, No Confirmed Runtime)
+
+- [KretLink (.klink)](languages/kretlink/README.md): Approved `klink "1.0"` service contract specification and Lab parser (`calc.klink`); no confirmed production runtime in Core, streams experimental/rejected in Lab (`D-KCS-13`).
+
+## Verified Examples (MIT License, Sourced from FC05-02)
+
+- [KretDB schema & transactions](examples/kretdb/schema_and_transactions.kdql): Relational/partitioned DDL, indexes, and `BEGIN TRANSACTION` / `COMMIT`.
+- [KDQL queries & aggregates](examples/kdql/queries_and_aggregates.kdql): Joins, aggregates, named parameters, and `ON CONFLICT ... RETURNING`.
+- [KretScript Hello](examples/kretscript/01_hello.krs): Minimal script output.
+- [KretScript Calculator](examples/kretscript/02_calculator.krs): Two-stack expression evaluator using `List` and `Result<Int64, String>`.
+- [KretScript Records & Generics](examples/kretscript/05_records_generics.krs): Generic `record` types, defaults, and generic functions.
+- [KretScript Errors](examples/kretscript/08_errors.krs): Explicit `Result<T, E>` handling (`Ok`, `Err`, `isOk`, `unwrap`, `unwrapErr`).
+- [KretScript Async](examples/kretscript/09_async.krs): `async fn`, `Task<Int64>`, and `await` on the VM scheduler.
+- [KretScript Permission Check](examples/kretscript/12_permission.krs): Default-deny KCS permission demonstration (`import fs`).
+- [KretConfig Application](examples/kretconfig/application.kcfg): Nested sections, scalars, lists, and inline maps (`v01-owner-example.kcfg`).
+- [KretConfig Scalars](examples/kretconfig/scalars_and_collections.kcfg): `null`, booleans, integers, floats, and Unicode string escapes (`v05-scalars.kcfg`).
+- [KretShell Syntax & Pipeline](examples/kretshell/syntax_and_pipeline.ksh): Bindings, functions, conditionals, and `@source |> passthrough |> sink:` pipeline.
+- [KretM Project Suite](examples/kretm/project_suite.kmap): Layers, `allow` rule, modules, typed ports, file roles, and `link`.
+- [KretFollow Watch](examples/kretfollow/watch_disk.kfr): Source polling, quality/value predicates, sample threshold, cooldown, and action request.
+- [KretSignal Events](examples/kretsignal/events.ksig): Versioned signal contract and durable topic declaration.
+- [KretL Plugin Resource Manifest](examples/kretl/plugin_resource_manifest.kretl): `component` manifest with `manifestVersion "2.0"` and `assets` section.
+- [KretL Declarative Plugin Manifest](examples/kretl/plugin_declarative_manifest.kretl): `component` manifest with `packaging` artifact and SHA-256 digest.
+- [KretPolicy FanMetadata](examples/kretpolicy/fan_metadata.krules): Embedded Zero-Trust policy enforcing `default: deny` and `allow "hardware.sensor.read"`.
+- [KretMod Modules Bundle](examples/kretmod/modules_bundle.kmod): `kretmod/1` JSON manifest with `lib.common` and `demo.app` exact dependency.
+- [KretLink Calculator Contract (Spec Only)](examples/kretlink/calc.klink): `klink "1.0"` service contract example (`demo.calc`); specification example, no confirmed production runtime.
+
+## Languages Without Verified Text Syntax in FC05-02 (Do Not Invent Syntax)
+
+- **Partial Lab (runtime/cascade only, text frontend `NOT_IMPLEMENTED`):** `KretUI` (`.kui`), `KretStyle` (`.kuis`).
+- **Prototype (isolated/virtual Lab, no approved standalone language syntax):** `KretBridge` (`.kbridge`), `KretDevice` (`.kdev`), `KretAI` (`.krai`).
+- **Planned / Design (no confirmed runtime or parser):** `KretMapping` (`.krmp`), `KretUniversal` (`.kret`), `KretFlow` (`.kflow`), `KretTemp` (`.ktd`), `KretTest` (`.ktest`), `KretLocale` (`.klang`).
+- **Related technology (not one of the 23 languages):** `KretTheme`.
+
+## Licenses
+
+- [LICENSE](LICENSE): Creative Commons Attribution 4.0 International (CC BY 4.0) for documentation.
+- [LICENSE-CODE](LICENSE-CODE): MIT License for executable/sample code in `examples/`.

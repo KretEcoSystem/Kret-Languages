@@ -1,0 +1,20 @@
+component {
+    manifestVersion "2.0"
+    kind "plugin"
+    profileVersion "0.14"
+    identity {
+        id "example.plugin-declarative"
+        name "ExampleComponent"
+        subtype declarative
+        version "1.0.0"
+    }
+    packaging {
+        artifact {
+            id "alpha"
+            role pluginDeclaration
+            schemaId "kret.plugin-declaration"
+            schemaVersion "1.0.0"
+            sha256 "716bb61b07aa644cc27b12420dd18458eeffae799b159293623bddfd917360dc"
+        }
+    }
+}

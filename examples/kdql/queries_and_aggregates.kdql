@@ -1,0 +1,28 @@
+-- Verified in Windows Lab (FC05-02: KretDB/native/kdb-engine/tests/e2e.rs & kdql/tests/conformance.rs)
+-- License: MIT (see LICENSE-CODE)
+
+-- Parameterized insert with typed TIMESTAMP literal
+INSERT INTO users (user_id, username, email, created_at)
+VALUES (:user_id, :username, :email, TIMESTAMP '2026-12-10T08:00:00Z');
+
+-- Relational INNER JOIN with GROUP BY and ORDER BY
+SELECT u.username, COUNT(*) AS orders_count
+FROM users AS u
+INNER JOIN orders AS o ON o.user_id = u.user_id
+GROUP BY u.username
+ORDER BY u.username ASC;
+
+-- Parameterized lookup (named parameters are strictly typed by context)
+SELECT username
+FROM users
+WHERE user_id = :user_id AND active = :a;
+
+-- Exact DECIMAL aggregates
+SELECT SUM(total) AS t, MIN(total) AS lo, MAX(total) AS hi
+FROM orders;
+
+-- RELATIONAL upsert with ON CONFLICT and RETURNING
+INSERT INTO users (user_id, username, email, created_at)
+VALUES (:user_id, :username, :email, TIMESTAMP '2026-12-10T09:00:00+01:00')
+ON CONFLICT (user_id) DO UPDATE SET email = EXCLUDED.email
+RETURNING user_id, email;

@@ -1,0 +1,25 @@
+kmap "1.0"
+project Suite {
+  version "1.2.3";
+  layer Visual;
+  layer Business;
+  allow Visual -> Business;
+  module Client {
+    layer Visual;
+    path "src/Client/";
+    kind app;
+    visibility internal;
+    uses Orders;
+    output messages: list<text>;
+    file "Client.kres" role source;
+  }
+  module Orders {
+    layer Business;
+    path "src/Orders/";
+    kind library;
+    visibility public;
+    input messages: list<text>;
+    file "Orders.kres" role source;
+  }
+  link Client.messages -> Orders.messages;
+}

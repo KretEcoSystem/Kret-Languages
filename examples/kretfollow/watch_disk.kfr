@@ -1,0 +1,13 @@
+kretfollow "1.0"
+follow Watch {
+  // Zażółć 😀
+  source Disk from "core.disk.latency" every 250 ms;
+  rule Slow {
+    on Disk;
+    when not (quality != VALID) and value >= -2 or quality == STALE;
+    for 2 samples;
+    cooldown 500 ms;
+    emit WARNING "Opóźnienie";
+    request "flow.recheck@1.0.0";
+  }
+}

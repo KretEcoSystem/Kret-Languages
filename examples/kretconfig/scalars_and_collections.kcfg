@@ -1,0 +1,9 @@
+[s]
+n = null
+t = true
+f = false
+i = -42
+z = 0
+fl = 1.5e3
+nz = -0.0
+str = "a\"b\\c\n\t\r\u{1F600}\u{7f}"

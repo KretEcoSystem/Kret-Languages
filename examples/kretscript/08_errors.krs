@@ -1,0 +1,19 @@
+// DEMO-08 Errors: Result values vs runtime traps
+fn safeDiv(a: Int64, b: Int64) -> Result<Int64, String> {
+    if (b == 0) { return Err("cannot divide " + toString(a) + " by zero") }
+    return Ok(a / b)
+}
+
+fn main() -> Int64 {
+    let results = [safeDiv(10, 2), safeDiv(1, 0)]
+    let mut total = 0
+    for (r in results) {
+        if (r.isOk()) {
+            total += r.unwrap()
+        } else {
+            print("handled: " + r.unwrapErr())
+        }
+    }
+    print(parseInt("x12"))
+    return total
+}

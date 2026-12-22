@@ -1,0 +1,14 @@
+component {
+    manifestVersion "2.0"
+    kind "plugin"
+    profileVersion "0.13"
+    identity {
+        id "example.assets"
+        name "ExampleAssets"
+        subtype resource
+        version "1.0.0"
+    }
+    assets {
+        paths ["assets/b.txt", "assets/a.txt"]
+    }
+}

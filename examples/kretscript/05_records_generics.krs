@@ -1,0 +1,27 @@
+// DEMO-05 Records and generics
+record Pair<A, B> {
+    first: A,
+    second: B,
+}
+
+record Account {
+    owner: String,
+    balance: Int64 = 0,
+}
+
+fn swap<A, B>(p: Pair<A, B>) -> Pair<B, A> {
+    return Pair { first: p.second, second: p.first }
+}
+
+fn largest<T>(xs: List<T>, better: Bool) -> T {
+    return xs[0]
+}
+
+fn main() -> String {
+    let p = swap(Pair { first: 1, second: "one" })
+    let acc = Account { owner: "Ala" }
+    acc.balance += 100
+    print(p)
+    print(acc)
+    return p.first + toString(p.second + acc.balance)
+}

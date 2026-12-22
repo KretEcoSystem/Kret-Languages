@@ -1,0 +1,3 @@
+// DEMO-12 Attempt to exceed permissions: reading a file outside any grant is denied (KCS default deny)
+import fs
+print(fs.readText("../../secrets.txt"))
